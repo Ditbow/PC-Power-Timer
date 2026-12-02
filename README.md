@@ -12,11 +12,11 @@ Choose and download the `.bat` file for your language (place it anywhere and dou
 
 | Language / Язык | File / Файл | Direct Download / Прямая ссылка |
 | :--- | :--- | :--- |
-| 🇺🇸 **English** | `Timer_EN.bat` | [⬇️ Download Timer_EN.bat](https://github.com) |
-| 🇷🇺 **Русский** | `Timer_RU.bat` | [⬇️ Скачать Timer_RU.bat](https://github.com) |
-| 🇪🇸 **Español** | `Timer_ES.bat` | [⬇️ Descargar Timer_ES.bat](https://github.com) |
-| 🇨🇳 **中文 (简体)** | `Timer_ZH.bat` | [⬇️ 下载 Timer_ZH.bat](https://github.com) |
-| 🇯🇵 **日本語** | `Timer_JA.bat` | [⬇️ ダウンロード Timer_JA.bat](https://github.com) |
+| 🇺🇸 **English** | `Timer_EN.bat` | [⬇️ Download Timer_EN.bat](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.0.0/Timer_EN.bat) |
+| 🇷🇺 **Русский** | `Timer_RU.bat` | [⬇️ Скачать Timer_RU.bat](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.0.0/Timer_RU.bat) |
+| 🇪🇸 **Español** | `Timer_ES.bat` | [⬇️ Descargar Timer_ES.bat](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.0.0/Timer_ES.bat) |
+| 🇨🇳 **中文 (简体)** | `Timer_ZH.bat` | [⬇️ 下载 Timer_ZH.bat](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.0.0/Timer_ZH.bat) |
+| 🇯🇵 **日本語** | `Timer_JA.bat` | [⬇️ ダウンロード Timer_JA.bat](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.0.0/Timer_JA.bat) |
 
 ---
 
