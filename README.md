@@ -1,8 +1,5 @@
 # ⏱️ PC Power Timer Pro
 
-![Platform](https://shields.io)
-![Languages](https://shields.io)
-![License](https://shields.io)
 
 **Navigation / Навигация:** [🇺🇸 English](#english) | [🇷🇺 Русский](#русский) | [🇪🇸 Español](#español) | [🇨🇳 中文](#中文) | [🇯🇵 日本語](#日本語)
 
