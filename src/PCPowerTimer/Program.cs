@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
+using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text.Json;
@@ -12,8 +13,33 @@ internal static class Program
 {
     static readonly string Root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PCPowerTimer");
     static readonly string StatePath = Path.Combine(Root, "timer.json");
-    static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA" };
-    static string lang = "RU";
+    static readonly string LanguagePath = Path.Combine(Root, "language.txt");
+    static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA", "DE", "FR", "PT", "IT" };
+    static readonly string[] LanguageNames = { "Русский", "English", "Español", "简体中文", "日本語", "Deutsch", "Français", "Português", "Italiano" };
+    static string lang = "EN";
+
+    static string DetectLanguage()
+    {
+        try {
+            if (File.Exists(LanguagePath)) {
+                string saved = File.ReadAllText(LanguagePath).Trim().ToUpperInvariant();
+                if (Langs.Contains(saved)) return saved;
+            }
+        } catch {}
+        string culture = CultureInfo.CurrentUICulture.Name;
+        if (string.IsNullOrWhiteSpace(culture)) culture = CultureInfo.CurrentCulture.Name;
+        string code = culture.Split('-')[0].ToLowerInvariant();
+        return code switch {
+            "ru" => "RU", "en" => "EN", "es" => "ES", "zh" => "ZH",
+            "ja" => "JA", "de" => "DE", "fr" => "FR", "pt" => "PT",
+            "it" => "IT", _ => "EN"
+        };
+    }
+
+    static void SaveLanguage()
+    {
+        try { File.WriteAllText(LanguagePath, lang); } catch {}
+    }
 
     [STAThread]
     static void Main(string[] args)
@@ -24,6 +50,7 @@ internal static class Program
             if (args.Length >= 4) Worker(long.Parse(args[1]), args[2], args[3]);
             return;
         }
+        lang = DetectLanguage();
         ApplicationConfiguration.Initialize();
         Application.Run(new MainForm());
     }
@@ -37,6 +64,11 @@ internal static class Program
       ["ES"] = new() { ["title"]="PC Power Timer Pro",["language"]="Idioma",["action"]="Acción",["shutdown"]="Apagar",["restart"]="Reiniciar",["sleep"]="Suspender",["bios"]="BIOS / UEFI",["duration"]="Dentro de",["hours"]="Horas",["minutes"]="Minutos",["start"]="Iniciar temporizador",["cancel"]="Cancelar",["ready"]="Listo",["active"]="Temporizador activo",["cancelled"]="Temporizador cancelado",["started"]="Temporizador iniciado",["invalid"]="Indique una duración mayor que cero.",["warning"]="Guarde su trabajo antes de ejecutar la acción.",["five"]="Quedan 5 minutos.",["one"]="Queda 1 minuto.",["done"]="Tiempo agotado. Ejecutando acción."] },
       ["ZH"] = new() { ["title"]="PC Power Timer Pro",["language"]="语言",["action"]="操作",["shutdown"]="关机",["restart"]="重启",["sleep"]="睡眠",["bios"]="BIOS / UEFI",["duration"]="倒计时",["hours"]="小时",["minutes"]="分钟",["start"]="启动定时器",["cancel"]="取消",["ready"]="就绪",["active"]="定时器运行中",["cancelled"]="定时器已取消",["started"]="定时器已启动",["invalid"]="请输入大于零的时间。",["warning"]="执行操作前请保存所有文件。",["five"]="还剩 5 分钟。",["one"]="还剩 1 分钟。",["done"]="时间到，正在执行操作。"] },
       ["JA"] = new() { ["title"]="PC Power Timer Pro",["language"]="言語",["action"]="動作",["shutdown"]="シャットダウン",["restart"]="再起動",["sleep"]="スリープ",["bios"]="BIOS / UEFI",["duration"]="実行まで",["hours"]="時間",["minutes"]="分",["start"]="タイマー開始",["cancel"]="キャンセル",["ready"]="準備完了",["active"]="タイマー動作中",["cancelled"]="タイマーを解除しました",["started"]="タイマーを開始しました",["invalid"]="0 より大きい時間を入力してください。",["warning"]="実行前に作業中のファイルを保存してください。",["five"]="残り 5 分です。",["one"]="残り 1 分です。",["done"]="時間になりました。動作を実行します。"] }
+
+      ["DE"] = new() { ["title"]="PC Power Timer Pro",["language"]="Sprache",["action"]="Aktion",["shutdown"]="Herunterfahren",["restart"]="Neustart",["sleep"]="Energie sparen",["bios"]="BIOS / UEFI",["duration"]="In",["hours"]="Stunden",["minutes"]="Minuten",["start"]="Timer starten",["cancel"]="Abbrechen",["ready"]="Bereit",["active"]="Timer läuft",["cancelled"]="Timer abgebrochen",["started"]="Timer gestartet",["invalid"]="Bitte eine Dauer größer als null eingeben.",["warning"]="Bitte speichern Sie Ihre offenen Dateien vor der Aktion.",["five"]="Noch 5 Minuten.",["one"]="Noch 1 Minute.",["done"]="Zeit abgelaufen. Aktion wird ausgeführt." },
+      ["FR"] = new() { ["title"]="PC Power Timer Pro",["language"]="Langue",["action"]="Action",["shutdown"]="Éteindre",["restart"]="Redémarrer",["sleep"]="Veille",["bios"]="BIOS / UEFI",["duration"]="Dans",["hours"]="Heures",["minutes"]="Minutes",["start"]="Démarrer le minuteur",["cancel"]="Annuler",["ready"]="Prêt",["active"]="Minuteur actif",["cancelled"]="Minuteur annulé",["started"]="Minuteur démarré",["invalid"]="Saisissez une durée supérieure à zéro.",["warning"]="Enregistrez vos documents avant l’exécution de l’action.",["five"]="Il reste 5 minutes.",["one"]="Il reste 1 minute.",["done"]="Le temps est écoulé. Exécution de l’action." },
+      ["PT"] = new() { ["title"]="PC Power Timer Pro",["language"]="Idioma",["action"]="Ação",["shutdown"]="Desligar",["restart"]="Reiniciar",["sleep"]="Suspender",["bios"]="BIOS / UEFI",["duration"]="Em",["hours"]="Horas",["minutes"]="Minutos",["start"]="Iniciar temporizador",["cancel"]="Cancelar",["ready"]="Pronto",["active"]="Temporizador ativo",["cancelled"]="Temporizador cancelado",["started"]="Temporizador iniciado",["invalid"]="Introduza uma duração superior a zero.",["warning"]="Guarde os seus documentos antes da execução da ação.",["five"]="Faltam 5 minutos.",["one"]="Falta 1 minuto.",["done"]="O tempo terminou. A executar a ação." },
+      ["IT"] = new() { ["title"]="PC Power Timer Pro",["language"]="Lingua",["action"]="Azione",["shutdown"]="Arresta",["restart"]="Riavvia",["sleep"]="Sospensione",["bios"]="BIOS / UEFI",["duration"]="Tra",["hours"]="Ore",["minutes"]="Minuti",["start"]="Avvia timer",["cancel"]="Annulla",["ready"]="Pronto",["active"]="Timer attivo",["cancelled"]="Timer annullato",["started"]="Timer avviato",["invalid"]="Inserisci una durata maggiore di zero.",["warning"]="Salva i documenti aperti prima di eseguire l'azione.",["five"]="Mancano 5 minuti.",["one"]="Manca 1 minuto.",["done"]="Tempo scaduto. Esecuzione dell'azione." }
     };
 
     sealed class TimerState { public int Pid {get;set;} public long End {get;set;} public string Action {get;set;} = ""; }
@@ -51,7 +83,7 @@ internal static class Program
 
     static void Worker(long end, string action, string language)
     {
-        lang = Langs.Contains(language) ? language : "RU";
+        lang = Langs.Contains(language) ? language : "EN";
         using var tray = new NotifyIcon { Icon=SystemIcons.Application, Visible=true };
         bool five=false, one=false;
         while (DateTimeOffset.UtcNow.ToUnixTimeSeconds() < end)
@@ -89,7 +121,7 @@ internal static class Program
             Text=T("title"); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); StartPosition=FormStartPosition.CenterScreen;
             Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(245,247,250);
             var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
-            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.Items.AddRange(new object[]{"Русский","English","Español","简体中文","日本語"}); language.SelectedIndex=0; language.SelectedIndexChanged += (_,_)=>{lang=Langs[language.SelectedIndex]; RefreshText();}; Controls.Add(language);
+            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.Items.AddRange(LanguageNames.Cast<object>().ToArray()); language.SelectedIndex=Array.IndexOf(Langs,lang); language.SelectedIndexChanged += (_,_)=>{if(language.SelectedIndex>=0){lang=Langs[language.SelectedIndex]; SaveLanguage(); RefreshText();}}; Controls.Add(language);
             actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; Controls.Add(action);
             durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; Controls.Add(hours); Controls.Add(minutes);
             status.SetBounds(24,202,390,24); status.AutoSize=false; Controls.Add(status);
