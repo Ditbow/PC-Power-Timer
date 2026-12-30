@@ -67,7 +67,7 @@ internal static class Program
             switch(action) {
                 case "shutdown": Process.Start(new ProcessStartInfo("shutdown.exe","/s /t 0") { CreateNoWindow=true, UseShellExecute=false }); break;
                 case "restart": Process.Start(new ProcessStartInfo("shutdown.exe","/r /t 0") { CreateNoWindow=true, UseShellExecute=false }); break;
-                case "bios": Process.Start(new ProcessStartInfo("shutdown.exe","/r /fw /t 0") { CreateNoWindow=true, UseShellExecute=false, Verb="runas" }); break;
+                case "bios": Process.Start(new ProcessStartInfo("shutdown.exe","/r /fw /t 0") { UseShellExecute=true, Verb="runas" }); break;
                 case "sleep": SetSuspendState(false, false, false); break;
             }
         } catch {}
