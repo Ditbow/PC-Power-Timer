@@ -1,0 +1,34 @@
+name: Validate PC Power Timer
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  powershell-validation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell script
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/Timer.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.ToString() }
+            exit 1
+          }
+          Write-Host "Timer.ps1 syntax is valid."
+      - name: Check all language launchers
+        shell: pwsh
+        run: |
+          $langs = @('RU','EN','ES','ZH','JA')
+          foreach ($lang in $langs) {
+            $path = "Timer_$lang.bat"
+            if (-not (Test-Path $path)) { throw "Missing $path" }
+            if (-not (Select-String -Path $path -Pattern "-Lang $lang" -Quiet)) { throw "Wrong language mapping in $path" }
+          }
+          if (-not (Test-Path 'Timer.ps1')) { throw 'Missing shared engine' }
+          Write-Host "All five launchers are present and mapped correctly."
