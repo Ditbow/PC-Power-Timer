@@ -5,7 +5,7 @@ param(
   [string]$Action = "SHUTDOWN"
 )
 $ErrorActionPreference = "Stop"
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$scriptPath = $PSCommandPath`n$root = Split-Path -Parent $scriptPath
 $state = Join-Path $env:TEMP "pc_power_timer_v11_$env:USERNAME.json"
 $cfg = Join-Path $env:APPDATA "PCPowerTimer"
 $colorFile = Join-Path $cfg "color.txt"
@@ -55,7 +55,7 @@ function Get-Active { if(Test-Path $state){ try{$s=Get-Content $state -Raw|Conve
 function Start-Timer([long]$seconds,[string]$act) {
  if($seconds -lt 1 -or $seconds -gt 31536000){Write-Host $t[23]; Read-Host; return}
  $end=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()+$seconds
- $p=Start-Process -FilePath "powershell.exe" -WindowStyle Hidden -PassThru -ArgumentList @("-NoProfile","-ExecutionPolicy","Bypass","-File",$MyInvocation.MyCommand.Path,"-Lang",$Lang,"-Worker","-EndEpoch",$end,"-Action",$act)
+ $p=Start-Process -FilePath "powershell.exe" -WindowStyle Hidden -PassThru -ArgumentList @("-NoProfile","-ExecutionPolicy","Bypass","-File", $scriptPath,"-Lang",$Lang,"-Worker","-EndEpoch",$end,"-Action",$act)
  @{pid=$p.Id;end=$end;action=$act}|ConvertTo-Json|Set-Content -Encoding UTF8 $state
  Write-Host "$($t[24]): $($names[[array]::IndexOf($actions,$act)])"
  Read-Host $t[27]
