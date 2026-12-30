@@ -80,6 +80,7 @@ internal static class Program
         ComboBox language = new(), action = new();
         NumericUpDown hours = new(), minutes = new();
         Label status = new(), remaining = new();
+        Label languageLabel = new(), actionLabel = new(), durationLabel = new(), hoursLabel = new(), minutesLabel = new();
         Button start = new(), cancel = new();
         System.Windows.Forms.Timer clock = new();
 
@@ -88,9 +89,9 @@ internal static class Program
             Text=T("title"); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); StartPosition=FormStartPosition.CenterScreen;
             Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(245,247,250);
             var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
-            AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.Items.AddRange(new object[]{"Русский","English","Español","简体中文","日本語"}); language.SelectedIndex=0; language.SelectedIndexChanged += (_,_)=>{lang=Langs[language.SelectedIndex]; RefreshText();}; Controls.Add(language);
-            AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; Controls.Add(action);
-            AddLabel(T("duration"),24,160); hours.SetBounds(160,156,75,30); hours.Maximum=999; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; Controls.Add(hours); Controls.Add(minutes);
+            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.Items.AddRange(new object[]{"Русский","English","Español","简体中文","日本語"}); language.SelectedIndex=0; language.SelectedIndexChanged += (_,_)=>{lang=Langs[language.SelectedIndex]; RefreshText();}; Controls.Add(language);
+            actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; Controls.Add(action);
+            durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; Controls.Add(hours); Controls.Add(minutes);
             status.SetBounds(24,202,390,24); status.AutoSize=false; Controls.Add(status);
             remaining.SetBounds(24,229,390,24); Controls.Add(remaining);
             start.SetBounds(24,265,185,40); start.BackColor=Color.FromArgb(35,105,190); start.ForeColor=Color.White; start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
@@ -98,7 +99,7 @@ internal static class Program
             clock.Interval=1000; clock.Tick+=(_,_)=>UpdateState(); clock.Start();
             RefreshText(); UpdateState();
         }
-        void AddLabel(string s,int x,int y) { Controls.Add(new Label { Text=s, Location=new Point(x,y+4), AutoSize=true }); }
+        Label AddLabel(string s,int x,int y) { var l=new Label { Text=s, Location=new Point(x,y+4), AutoSize=true }; Controls.Add(l); return l; }
         void RefreshText()
         {
             Text=T("title"); action.Items.Clear(); action.Items.AddRange(new object[]{T("shutdown"),T("restart"),T("sleep"),T("bios")}); if(action.SelectedIndex<0) action.SelectedIndex=0;
