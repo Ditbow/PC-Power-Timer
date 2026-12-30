@@ -5,7 +5,8 @@ param(
   [string]$Action = "SHUTDOWN"
 )
 $ErrorActionPreference = "Stop"
-$scriptPath = $PSCommandPath`n$root = Split-Path -Parent $scriptPath
+$scriptPath = $PSCommandPath
+$root = Split-Path -Parent $scriptPath
 $state = Join-Path $env:TEMP "pc_power_timer_v11_$env:USERNAME.json"
 $cfg = Join-Path $env:APPDATA "PCPowerTimer"
 $colorFile = Join-Path $cfg "color.txt"
