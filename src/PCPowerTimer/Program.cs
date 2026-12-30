@@ -104,8 +104,7 @@ internal static class Program
         {
             Text=T("title"); action.Items.Clear(); action.Items.AddRange(new object[]{T("shutdown"),T("restart"),T("sleep"),T("bios")}); if(action.SelectedIndex<0) action.SelectedIndex=0;
             start.Text=T("start"); cancel.Text=T("cancel"); status.Text=T("ready");
-            // Refresh visible labels without rebuilding the form.
-            foreach(Control c in Controls) if(c is Label l && l.Location.X==24 && l.Location.Y==74) l.Text=T("language");
+            languageLabel.Text=T("language"); actionLabel.Text=T("action"); durationLabel.Text=T("duration"); hoursLabel.Text=T("hours"); minutesLabel.Text=T("minutes");
         }
         void StartTimer(object? sender, EventArgs e)
         {
