@@ -54,6 +54,7 @@ $colors=@("0B","0A","0E","0F","0D","0C")
 if (Test-Path $colorFile) { $c=Get-Content $colorFile -Raw; if($c -match '^[0-9A-Fa-f]{2}$'){ cmd /c "color $c" } }
 function Get-Active { if(Test-Path $state){ try{$s=Get-Content $state -Raw|ConvertFrom-Json; if([long]$s.end -gt [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()){return $s}}catch{}; Remove-Item $state -Force -ErrorAction SilentlyContinue }; return $null }
 function Start-Timer([long]$seconds,[string]$act) {
+ if (Get-Active) { Write-Host $t[29]; Read-Host; return }
  if($seconds -lt 1 -or $seconds -gt 31536000){Write-Host $t[23]; Read-Host; return}
  $end=[DateTimeOffset]::UtcNow.ToUnixTimeSeconds()+$seconds
  $p=Start-Process -FilePath "powershell.exe" -WindowStyle Hidden -PassThru -ArgumentList @("-NoProfile","-ExecutionPolicy","Bypass","-File", $scriptPath,"-Lang",$Lang,"-Worker","-EndEpoch",$end,"-Action",$act)
