@@ -8,7 +8,7 @@
     <AssemblyName>PCPowerTimer</AssemblyName>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <RootNamespace>PCPowerTimer</RootNamespace>
-      <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
   </PropertyGroup>
   <ItemGroup>
     <Content Include="app.png" CopyToOutputDirectory="PreserveNewest" />
