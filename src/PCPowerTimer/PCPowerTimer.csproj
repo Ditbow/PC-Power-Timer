@@ -7,6 +7,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>PCPowerTimer</AssemblyName>
     <RootNamespace>PCPowerTimer</RootNamespace>
-      <Version>1.2.0</Version>
+      <Version>1.1.1</Version>
   </PropertyGroup>
 </Project>
