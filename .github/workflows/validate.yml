@@ -6,29 +6,52 @@ on:
   workflow_dispatch:
 
 jobs:
-  powershell-validation:
+  dotnet-validation:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Parse PowerShell script
+      - name: Install .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Prepare application icon
         shell: pwsh
         run: |
-          $tokens = $null
-          $errors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/Timer.ps1", [ref]$tokens, [ref]$errors) | Out-Null
-          if ($errors.Count -gt 0) {
-            $errors | ForEach-Object { Write-Error $_.ToString() }
-            exit 1
-          }
-          Write-Host "Timer.ps1 syntax is valid."
-      - name: Check all language launchers
+          Add-Type -AssemblyName System.Drawing
+          $encoded = (Get-Content "src/PCPowerTimer/app-icon.png.b64" -Raw).Trim()
+          $bytes = [Convert]::FromBase64String($encoded)
+          $input = New-Object IO.MemoryStream(,$bytes)
+          $source = [Drawing.Image]::FromStream($input)
+          $bitmap = New-Object Drawing.Bitmap(256,256,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+          $graphics = [Drawing.Graphics]::FromImage($bitmap)
+          $graphics.Clear([Drawing.Color]::Transparent)
+          $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $graphics.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::HighQuality
+          $graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+          $graphics.DrawImage($source,0,0,256,256)
+          $pngStream = New-Object IO.MemoryStream
+          $bitmap.Save($pngStream,[Drawing.Imaging.ImageFormat]::Png)
+          $png = $pngStream.ToArray()
+          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.png",$png)
+          $icoStream = New-Object IO.MemoryStream
+          $writer = New-Object IO.BinaryWriter($icoStream)
+          $writer.Write([UInt16]0); $writer.Write([UInt16]1); $writer.Write([UInt16]1)
+          $writer.Write([Byte]0); $writer.Write([Byte]0); $writer.Write([Byte]0); $writer.Write([Byte]0)
+          $writer.Write([UInt16]1); $writer.Write([UInt16]32)
+          $writer.Write([UInt32]$png.Length); $writer.Write([UInt32]22)
+          $writer.Write($png); $writer.Flush()
+          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico",$icoStream.ToArray())
+          $source.Dispose(); $input.Dispose(); $bitmap.Dispose(); $graphics.Dispose(); $pngStream.Dispose(); $writer.Dispose(); $icoStream.Dispose()
+          if ((Get-Item "src/PCPowerTimer/app.ico").Length -lt 1000) { throw "Clock icon ICO generation failed." }
+      - name: Build application
+        run: dotnet build src/PCPowerTimer/PCPowerTimer.csproj -c Release
+      - name: Verify release version metadata
         shell: pwsh
         run: |
-          $langs = @('RU','EN','ES','ZH','JA')
-          foreach ($lang in $langs) {
-            $path = "Timer_$lang.bat"
-            if (-not (Test-Path $path)) { throw "Missing $path" }
-            if (-not (Select-String -Path $path -Pattern "-Lang $lang" -Quiet)) { throw "Wrong language mapping in $path" }
-          }
-          if (-not (Test-Path 'Timer.ps1')) { throw 'Missing shared engine' }
-          Write-Host "All five launchers are present and mapped correctly."
+          $project = Get-Content "src/PCPowerTimer/PCPowerTimer.csproj" -Raw
+          $source = Get-Content "src/PCPowerTimer/Program.cs" -Raw
+          $installer = Get-Content "installer/PCPowerTimer.iss" -Raw
+          if ($project -notmatch '<Version>1\.2\.2</Version>') { throw "Project version is not 1.2.2" }
+          if ($source -notmatch 'CurrentVersion = "1\.2\.2"') { throw "Application version is not 1.2.2" }
+          if ($installer -notmatch 'AppVersion "1\.2\.2"') { throw "Installer version is not 1.2.2" }
+          Write-Host "All release version values match v1.2.2."
