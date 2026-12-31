@@ -10,4 +10,7 @@
     <RootNamespace>PCPowerTimer</RootNamespace>
       <Version>1.2.0</Version>
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="app.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
