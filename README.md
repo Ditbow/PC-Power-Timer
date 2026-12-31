@@ -42,7 +42,7 @@ The installer contains a self-contained Windows x64 application. You do not need
 
 The app stores its settings and timer state in:
 
-`%LOCALAPPDATA%\\PCPowerTimer`
+`%LOCALAPPDATA%\PCPowerTimer`
 
 ## Important notes
 
@@ -51,10 +51,6 @@ The app stores its settings and timer state in:
 - Restart to BIOS/UEFI uses the Windows firmware restart option (`shutdown /r /fw`). Support depends on your Windows installation and UEFI firmware; elevation may be requested.
 - The countdown runs in a separate background process, so closing the main window does not cancel it. A reboot, sign-out, or forced termination of that process will interrupt the timer.
 - The app checks GitHub for updates, but you choose whether to open the release page and install an update.
-
-## Screenshots
-
-Screenshots will be added here.
 
 ## For developers
 
@@ -66,11 +62,15 @@ Screenshots will be added here.
 
 ### Build the application
 
+The recommended way to build a release is to run the GitHub Actions workflow **Build PC Power Timer installer**. It prepares the application icon assets, publishes the self-contained Windows x64 app, and creates the Inno Setup installer.
+
+For a local build, use the same icon-preparation step from `.github/workflows/package.yml` before running:
+
 ```powershell
 dotnet publish src/PCPowerTimer/PCPowerTimer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
 ```
 
-To create the installer, compile `installer/PCPowerTimer.iss` with Inno Setup 6 after publishing the application. The GitHub Actions workflow `Build PC Power Timer installer` performs these steps automatically.
+Then compile `installer/PCPowerTimer.iss` with Inno Setup 6.
 
 ### Repository structure
 
