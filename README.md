@@ -1,6 +1,6 @@
 # PC Power Timer Pro
 
-**Version 1.1.0** — Windows desktop application with a graphical interface.
+**Version 1.2.0 (in development)** — Windows desktop application with a graphical interface.
 
 ## Languages
 
@@ -17,6 +17,11 @@ Download **PC-Power-Timer-Setup-1.1.0.exe** from the GitHub Actions artifact or 
 The installer includes all nine languages. Setup creates a Start menu shortcut and offers a desktop shortcut. You can pin the installed app to the taskbar using the normal Windows **Pin to taskbar** command.
 
 ## Features
+
+- Fixed-size window to prevent stretched layouts and empty space.
+- Dark interface.
+- Checks GitHub Releases at startup and offers to open the latest release page when a newer version is available.
+
 
 - Native Windows graphical interface; no need to open BAT or PS1 files.
 - Shutdown, restart, sleep, and restart to BIOS/UEFI.
