@@ -1,5 +1,5 @@
 #define AppName "PC Power Timer Pro"
-#define AppVersion "1.2.0"
+#define AppVersion "1.2.1"
 #define AppPublisher "Ditbow"
 #define AppExeName "PCPowerTimer.exe"
 
@@ -11,7 +11,7 @@ AppPublisher={#AppPublisher}
 DefaultDirName={autopf}\PC Power Timer Pro
 DefaultGroupName={#AppName}
 OutputDir=..\dist
-OutputBaseFilename=PC-Power-Timer-Setup-1.2.0
+OutputBaseFilename=PC-Power-Timer-Setup-1.2.1
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -22,10 +22,11 @@ UninstallDisplayIcon={app}\{#AppExeName}
 
 [Files]
 Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\src\PCPowerTimer\app.ico"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExeName}"; IconFilename: "{app}\app.ico"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; IconFilename: "{app}\app.ico"; Tasks: desktopicon
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"; Flags: checkedonce
