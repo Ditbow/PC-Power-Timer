@@ -210,7 +210,7 @@ internal static class Program
                 string latest=(tag ?? "").TrimStart('v','V');
                 if(Version.TryParse(latest,out var remote) && Version.TryParse(CurrentVersion,out var current) && remote>current && Uri.TryCreate(url,UriKind.Absolute,out var page))
                 {
-                    if(MessageBox.Show($"{T("update_available")} {tag}\\n{T("update_question")}",T("title"),MessageBoxButtons.YesNo,MessageBoxIcon.Information)==DialogResult.Yes)
+                    if(MessageBox.Show($"{T("update_available")} {tag}\n{T("update_question")}",T("title"),MessageBoxButtons.YesNo,MessageBoxIcon.Information)==DialogResult.Yes)
                         Process.Start(new ProcessStartInfo(page.ToString()){UseShellExecute=true});
                 }
             }
