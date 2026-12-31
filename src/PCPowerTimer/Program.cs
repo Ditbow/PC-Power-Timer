@@ -117,16 +117,16 @@ internal static class Program
 
         public MainForm()
         {
-            Text=T("title"); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); StartPosition=FormStartPosition.CenterScreen;
-            Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(245,247,250);
-            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
-            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.Items.AddRange(LanguageNames.Cast<object>().ToArray()); language.SelectedIndex=Array.IndexOf(Langs,lang); language.SelectedIndexChanged += (_,_)=>{if(language.SelectedIndex>=0){lang=Langs[language.SelectedIndex]; SaveLanguage(); RefreshText();}}; Controls.Add(language);
-            actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; Controls.Add(action);
-            durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; Controls.Add(hours); Controls.Add(minutes);
+            Text=T("title"); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); MaximumSize=new Size(440,330); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+            AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(30,33,39); ForeColor=Color.FromArgb(235,238,242);
+            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18), ForeColor=Color.FromArgb(235,238,242), BackColor=Color.FromArgb(30,33,39) }; Controls.Add(heading);
+            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.BackColor=Color.FromArgb(43,47,55); language.ForeColor=Color.White; language.Items.AddRange(LanguageNames.Cast<object>().ToArray()); language.SelectedIndex=Array.IndexOf(Langs,lang); language.SelectedIndexChanged += (_,_)=>{if(language.SelectedIndex>=0){lang=Langs[language.SelectedIndex]; SaveLanguage(); RefreshText();}}; Controls.Add(language);
+            actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; action.BackColor=Color.FromArgb(43,47,55); action.ForeColor=Color.White; Controls.Add(action);
+            durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; hours.BackColor=Color.FromArgb(43,47,55); hours.ForeColor=Color.White; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; minutes.BackColor=Color.FromArgb(43,47,55); minutes.ForeColor=Color.White; Controls.Add(hours); Controls.Add(minutes);
             status.SetBounds(24,202,390,24); status.AutoSize=false; Controls.Add(status);
             remaining.SetBounds(24,229,390,24); Controls.Add(remaining);
             start.SetBounds(24,265,185,40); start.BackColor=Color.FromArgb(35,105,190); start.ForeColor=Color.White; start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
-            cancel.SetBounds(224,265,185,40); cancel.Click+=CancelTimer; Controls.Add(cancel);
+            cancel.SetBounds(224,265,185,40); cancel.Click+=CancelTimer; cancel.BackColor=Color.FromArgb(43,47,55); cancel.ForeColor=Color.White; cancel.FlatStyle=FlatStyle.Flat; Controls.Add(cancel);
             clock.Interval=1000; clock.Tick+=(_,_)=>UpdateState(); clock.Start();
             RefreshText(); UpdateState();
         }
