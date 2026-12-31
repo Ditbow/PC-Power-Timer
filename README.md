@@ -1,33 +1,94 @@
 # PC Power Timer Pro
 
-**Version 1.2.0 (in development)** — redesigned Windows desktop application.
+**Latest release: [v1.2.2 — UI Layout Fix](https://github.com/Ditbow/PC-Power-Timer/releases/tag/v1.2.2)**
 
-## Interface
-- New dark-blue, modern interface with four large action tiles.
-- Countdown hours and minutes are directly on the main screen.
-- Settings dialog contains the language selector; the selected language is saved.
-- Dark/light theme toggle remains available in the header.
-- GitHub button checks published Releases and offers the release page when a newer version is available.
+PC Power Timer Pro is a lightweight Windows desktop app for scheduling common PC power actions. It has a graphical interface, a live countdown, notifications, and nine interface languages.
 
-## Languages
-Nine interface languages: English, Русский, Español, 简体中文, 日本語, Deutsch, Français, Português, Italiano.
-The app detects the Windows display language on first launch, uses English as fallback, and remembers manual selection.
+[**Download the latest installer**](https://github.com/Ditbow/PC-Power-Timer/releases/download/v1.2.2/PC-Power-Timer-Setup-1.2.2.exe) · [All releases](https://github.com/Ditbow/PC-Power-Timer/releases)
 
 ## Features
-- Shutdown, restart, sleep, and restart to BIOS/UEFI.
-- Countdown in hours and minutes.
-- Background worker keeps the countdown running after the main window is closed.
-- Cancel an active countdown by reopening the app.
-- Settings and timer state are stored under the current user's LocalAppData folder.
+
+- **Four power actions:** shut down, restart, sleep, and restart to BIOS/UEFI.
+- **Flexible countdown:** choose hours and minutes directly in the main window.
+- **Background countdown:** the timer continues if you close the main window.
+- **Notifications:** get reminders when 5 minutes and 1 minute remain, plus a notification when the timer finishes.
+- **Cancel anytime:** reopen the app and use **Cancel** while a timer is active.
+- **Light and dark themes:** your selected theme is saved.
+- **Language selection:** choose the interface language in Settings.
+- **Update check:** the GitHub button checks the latest published release and offers to open its download page. Updates are not downloaded or installed automatically.
+
+## Languages
+
+The interface is available in nine languages:
+
+English · Русский · Español · 简体中文 · 日本語 · Deutsch · Français · Português · Italiano
+
+On first launch, the app detects the Windows display language. If it is not supported, English is used. Your manual language selection is saved and restored on the next launch.
 
 ## Installation
-Download **PC-Power-Timer-Setup-1.2.0.exe** from GitHub Actions artifacts or the Releases page after publication. Run the installer and follow the setup wizard.
 
-## Important
-- Save all open work before scheduling a power action.
-- BIOS/UEFI restart may require administrator privileges and firmware support for Windows `/fw`.
-- Sleep behavior depends on Windows power settings and hardware support.
-- The timer will not survive a reboot, sign-out, or forced termination of its worker process.
+1. Download **PC-Power-Timer-Setup-1.2.2.exe** from the [latest release](https://github.com/Ditbow/PC-Power-Timer/releases/tag/v1.2.2).
+2. Run the installer and follow the setup wizard.
+3. Launch **PC Power Timer Pro** from the Start menu or the desktop shortcut (if selected during setup).
 
-## Developer files
-The Windows Forms app is in `src/PCPowerTimer`. Installer configuration: `installer/PCPowerTimer.iss`. GitHub Actions builds a self-contained Windows x64 installer.
+The installer contains a self-contained Windows x64 application. You do not need to install .NET separately.
+
+## How to use
+
+1. Select **Shut down**, **Restart**, **Sleep**, or **BIOS / UEFI**.
+2. Set the countdown using the Hours and Minutes fields.
+3. Click **Start timer** and confirm the reminder to save your work.
+4. To stop an active countdown, reopen the app and click **Cancel**.
+
+The app stores its settings and timer state in:
+
+`%LOCALAPPDATA%\\PCPowerTimer`
+
+## Important notes
+
+- Save your work before scheduling a shutdown or restart.
+- Sleep availability depends on Windows power settings and hardware support.
+- Restart to BIOS/UEFI uses the Windows firmware restart option (`shutdown /r /fw`). Support depends on your Windows installation and UEFI firmware; elevation may be requested.
+- The countdown runs in a separate background process, so closing the main window does not cancel it. A reboot, sign-out, or forced termination of that process will interrupt the timer.
+- The app checks GitHub for updates, but you choose whether to open the release page and install an update.
+
+## Screenshots
+
+Screenshots will be added here.
+
+## For developers
+
+### Requirements
+
+- Windows 10 or later (x64)
+- .NET 8 SDK
+- Inno Setup 6 (to build the installer)
+
+### Build the application
+
+```powershell
+dotnet publish src/PCPowerTimer/PCPowerTimer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+```
+
+To create the installer, compile `installer/PCPowerTimer.iss` with Inno Setup 6 after publishing the application. The GitHub Actions workflow `Build PC Power Timer installer` performs these steps automatically.
+
+### Repository structure
+
+```text
+.
+├── .github/workflows/
+│   ├── package.yml             # Build the Windows installer
+│   └── validate.yml            # Validate the .NET project
+├── installer/
+│   └── PCPowerTimer.iss        # Inno Setup configuration
+├── src/PCPowerTimer/
+│   ├── PCPowerTimer.csproj     # .NET 8 Windows Forms project
+│   ├── Program.cs              # Application source
+│   └── app-icon.png.b64        # Source app icon used by CI
+├── LICENSE
+└── README.md
+```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
