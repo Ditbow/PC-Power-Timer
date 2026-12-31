@@ -16,7 +16,7 @@ internal static class Program
     static readonly string StatePath = Path.Combine(Root, "timer.json");
     static readonly string LanguagePath = Path.Combine(Root, "language.txt");
     static readonly string ThemePath = Path.Combine(Root, "theme.txt");
-    const string CurrentVersion = "1.1.1";
+    const string CurrentVersion = "1.2.0";
     static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA", "DE", "FR", "PT", "IT" };
     static readonly string[] LanguageNames = { "Русский", "English", "Español", "简体中文", "日本語", "Deutsch", "Français", "Português", "Italiano" };
     static string lang = "EN";
@@ -62,8 +62,8 @@ internal static class Program
 
     static readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string,string>> Texts = new()
     {
-      ["RU"] = new() { ["title"]="PC Power Timer Pro",["language"]="Язык",["action"]="Действие",["shutdown"]="Выключение",["restart"]="Перезагрузка",["sleep"]="Сон",["bios"]="BIOS / UEFI",["duration"]="Через",["hours"]="Часы",["minutes"]="Минуты",["start"]="Запустить таймер",["cancel"]="Отменить",["ready"]="Готово к работе",["active"]="Таймер активен",["cancelled"]="Таймер отменён",["started"]="Таймер запущен",["invalid"]="Укажите время больше нуля.",["warning"]="Сохраните открытые документы перед выполнением действия.",["five"]="До выполнения осталось 5 минут.",["one"]="До выполнения осталась 1 минута.",["done"]="Время вышло. Выполняется действие.",["update_available"]="Доступно обновление. Новая версия:",["update_question"]="Открыть страницу загрузки?" },
-      ["EN"] = new() { ["title"]="PC Power Timer Pro",["language"]="Language",["action"]="Action",["shutdown"]="Shut down",["restart"]="Restart",["sleep"]="Sleep",["bios"]="BIOS / UEFI",["duration"]="In",["hours"]="Hours",["minutes"]="Minutes",["start"]="Start timer",["cancel"]="Cancel",["ready"]="Ready",["active"]="Timer is active",["cancelled"]="Timer cancelled",["started"]="Timer started",["invalid"]="Enter a duration greater than zero.",["warning"]="Save your open work before the action runs.",["five"]="5 minutes remaining.",["one"]="1 minute remaining.",["done"]="Time is up. Executing action.",["update_available"]="An update is available. Latest version:",["update_question"]="Open the download page?" },
+      ["RU"] = new() { ["title"]="PC Power Timer Pro",["settings"]="Настройки",["language"]="Язык",["action"]="Действие",["shutdown"]="Выключение",["restart"]="Перезагрузка",["sleep"]="Сон",["bios"]="BIOS / UEFI",["duration"]="Через",["hours"]="Часы",["minutes"]="Минуты",["start"]="Запустить таймер",["cancel"]="Отменить",["ready"]="Готово к работе",["active"]="Таймер активен",["cancelled"]="Таймер отменён",["started"]="Таймер запущен",["invalid"]="Укажите время больше нуля.",["warning"]="Сохраните открытые документы перед выполнением действия.",["five"]="До выполнения осталось 5 минут.",["one"]="До выполнения осталась 1 минута.",["done"]="Время вышло. Выполняется действие.",["update_available"]="Доступно обновление. Новая версия:",["update_question"]="Открыть страницу загрузки?" },
+      ["EN"] = new() { ["title"]="PC Power Timer Pro",["settings"]="Settings",["language"]="Language",["action"]="Action",["shutdown"]="Shut down",["restart"]="Restart",["sleep"]="Sleep",["bios"]="BIOS / UEFI",["duration"]="In",["hours"]="Hours",["minutes"]="Minutes",["start"]="Start timer",["cancel"]="Cancel",["ready"]="Ready",["active"]="Timer is active",["cancelled"]="Timer cancelled",["started"]="Timer started",["invalid"]="Enter a duration greater than zero.",["warning"]="Save your open work before the action runs.",["five"]="5 minutes remaining.",["one"]="1 minute remaining.",["done"]="Time is up. Executing action.",["update_available"]="An update is available. Latest version:",["update_question"]="Open the download page?" },
       ["ES"] = new() { ["title"]="PC Power Timer Pro",["language"]="Idioma",["action"]="Acción",["shutdown"]="Apagar",["restart"]="Reiniciar",["sleep"]="Suspender",["bios"]="BIOS / UEFI",["duration"]="Dentro de",["hours"]="Horas",["minutes"]="Minutos",["start"]="Iniciar temporizador",["cancel"]="Cancelar",["ready"]="Listo",["active"]="Temporizador activo",["cancelled"]="Temporizador cancelado",["started"]="Temporizador iniciado",["invalid"]="Indique una duración mayor que cero.",["warning"]="Guarde su trabajo antes de ejecutar la acción.",["five"]="Quedan 5 minutos.",["one"]="Queda 1 minuto.",["done"]="Tiempo agotado. Ejecutando acción.",["update_available"]="Hay una actualización disponible. Nueva versión:",["update_question"]="¿Abrir la página de descarga?" },
       ["ZH"] = new() { ["title"]="PC Power Timer Pro",["language"]="语言",["action"]="操作",["shutdown"]="关机",["restart"]="重启",["sleep"]="睡眠",["bios"]="BIOS / UEFI",["duration"]="倒计时",["hours"]="小时",["minutes"]="分钟",["start"]="启动定时器",["cancel"]="取消",["ready"]="就绪",["active"]="定时器运行中",["cancelled"]="定时器已取消",["started"]="定时器已启动",["invalid"]="请输入大于零的时间。",["warning"]="执行操作前请保存所有文件。",["five"]="还剩 5 分钟。",["one"]="还剩 1 分钟。",["done"]="时间到，正在执行操作。",["update_available"]="有可用更新。最新版本：",["update_question"]="打开下载页面吗？" },
       ["JA"] = new() { ["title"]="PC Power Timer Pro",["language"]="言語",["action"]="動作",["shutdown"]="シャットダウン",["restart"]="再起動",["sleep"]="スリープ",["bios"]="BIOS / UEFI",["duration"]="実行まで",["hours"]="時間",["minutes"]="分",["start"]="タイマー開始",["cancel"]="キャンセル",["ready"]="準備完了",["active"]="タイマー動作中",["cancelled"]="タイマーを解除しました",["started"]="タイマーを開始しました",["invalid"]="0 より大きい時間を入力してください。",["warning"]="実行前に作業中のファイルを保存してください。",["five"]="残り 5 分です。",["one"]="残り 1 分です。",["done"]="時間になりました。動作を実行します。",["update_available"]="アップデートがあります。最新バージョン：",["update_question"]="ダウンロードページを開きますか？" },
@@ -111,110 +111,179 @@ internal static class Program
 
     sealed class MainForm : Form
     {
-        ComboBox language = new(), action = new();
+        ComboBox action = new();
         NumericUpDown hours = new(), minutes = new();
         Label status = new(), remaining = new();
-        Label languageLabel = new(), actionLabel = new(), durationLabel = new(), hoursLabel = new(), minutesLabel = new();
-        Button start = new(), cancel = new(), themeButton = new();
+        Button start = new(), cancel = new(), themeButton = new(), updateButton = new(), settingsButton = new();
+        Button[] actionButtons = new Button[4];
         bool darkTheme = true;
         System.Windows.Forms.Timer clock = new();
+        string selectedAction = "shutdown";
+        readonly Color accent = Color.FromArgb(25, 137, 245);
 
         public MainForm()
         {
-            Text=T("title"); Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!; darkTheme = LoadTheme(); ClientSize=new Size(440,370); MinimumSize=new Size(440,370); MaximumSize=new Size(440,370); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
-            AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(30,33,39); ForeColor=Color.FromArgb(235,238,242);
-            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
-            themeButton.SetBounds(374,16,42,36); themeButton.Font=new Font("Segoe UI Symbol",14); themeButton.TextAlign=ContentAlignment.MiddleCenter; themeButton.Padding=new Padding(0,0,0,4); themeButton.FlatStyle=FlatStyle.Flat; themeButton.Click+=(_,_)=>{darkTheme=!darkTheme;SaveTheme();ApplyTheme();}; Controls.Add(themeButton);
-            languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.BackColor=Color.FromArgb(43,47,55); language.ForeColor=Color.White; language.Items.AddRange(LanguageNames.Cast<object>().ToArray()); language.SelectedIndex=Array.IndexOf(Langs,lang); language.SelectedIndexChanged += (_,_)=>{if(language.SelectedIndex>=0){lang=Langs[language.SelectedIndex]; SaveLanguage(); RefreshText();}}; Controls.Add(language);
-            actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; action.BackColor=Color.FromArgb(43,47,55); action.ForeColor=Color.White; Controls.Add(action);
-            durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; hours.BackColor=Color.FromArgb(43,47,55); hours.ForeColor=Color.White; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; minutes.BackColor=Color.FromArgb(43,47,55); minutes.ForeColor=Color.White; Controls.Add(hours); Controls.Add(minutes);
-            status.SetBounds(24,202,390,24); status.AutoSize=false; Controls.Add(status);
-            remaining.SetBounds(24,229,390,24); Controls.Add(remaining);
-            start.SetBounds(24,265,185,40); start.BackColor=Color.FromArgb(35,105,190); start.ForeColor=Color.White; start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
-            cancel.SetBounds(224,265,185,40); cancel.Click+=CancelTimer; cancel.BackColor=Color.FromArgb(43,47,55); cancel.ForeColor=Color.White; cancel.FlatStyle=FlatStyle.Flat; Controls.Add(cancel);
+            Text=T("title"); Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
+            darkTheme=LoadTheme(); ClientSize=new Size(720,620); MinimumSize=new Size(720,620); MaximumSize=new Size(720,620);
+            FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+            AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10);
+            BuildInterface(); ApplyTheme(); RefreshText(); UpdateState();
             clock.Interval=1000; clock.Tick+=(_,_)=>UpdateState(); clock.Start();
-            Shown += async (_,_) => await CheckForUpdatesAsync();
-            RefreshText(); ApplyTheme(); UpdateState();
+            Shown+=async (_,_)=>await CheckForUpdatesAsync(false);
         }
-        Label AddLabel(string s,int x,int y) { var l=new Label { Text=s, Location=new Point(x,y+4), AutoSize=true }; Controls.Add(l); return l; }
+
+        void BuildInterface()
+        {
+            var header=new Panel { Location=new Point(0,0), Size=new Size(720,92), BackColor=Color.FromArgb(19,27,48) };
+            Controls.Add(header);
+            var logo=new Label { Text="◷", Font=new Font("Segoe UI Symbol",31,FontStyle.Bold), ForeColor=Color.DeepSkyBlue, TextAlign=ContentAlignment.MiddleCenter, Location=new Point(24,15), Size=new Size(58,58) };
+            header.Controls.Add(logo);
+            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",23), ForeColor=Color.White, AutoSize=true, Location=new Point(96,17) };
+            header.Controls.Add(heading);
+            var version=new Label { Text="v"+CurrentVersion, Font=new Font("Segoe UI",11), ForeColor=Color.FromArgb(155,174,207), AutoSize=true, Location=new Point(98,55) };
+            header.Controls.Add(version);
+            themeButton.Text="☀"; themeButton.SetBounds(630,24,58,44); themeButton.Font=new Font("Segoe UI Symbol",19); themeButton.FlatStyle=FlatStyle.Flat; themeButton.FlatAppearance.BorderSize=0; themeButton.Click+=(_,_)=>{darkTheme=!darkTheme;SaveTheme();ApplyTheme();}; header.Controls.Add(themeButton);
+
+            var actionTitle=new Label { Text=T("action"), Font=new Font("Segoe UI Semibold",15), Location=new Point(30,108), AutoSize=true };
+            Controls.Add(actionTitle);
+            string[] captions={T("shutdown"),T("restart"),T("sleep"),T("bios")};
+            string[] glyphs={"⏻","↻","☾","▣"};
+            for(int i=0;i<4;i++)
+            {
+                int index=i, x=30+(i%2)*335, y=145+(i/2)*94;
+                var b=new Button { Text=glyphs[i]+"   "+captions[i], Font=new Font("Segoe UI Semibold",13), TextAlign=ContentAlignment.MiddleLeft, Padding=new Padding(20,0,8,0), Location=new Point(x,y), Size=new Size(320,78), FlatStyle=FlatStyle.Flat, Tag=new[]{"shutdown","restart","sleep","bios"}[i] };
+                b.FlatAppearance.BorderSize=1; b.Click+=(_,_)=>SelectAction((string)b.Tag!);
+                actionButtons[i]=b; Controls.Add(b);
+            }
+
+            var durationTitle=new Label { Text=T("duration"), Font=new Font("Segoe UI Semibold",15), Location=new Point(30,348), AutoSize=true };
+            Controls.Add(durationTitle);
+            hours.SetBounds(30,384,145,42); hours.Maximum=999; hours.Font=new Font("Segoe UI",14); hours.TextAlign=HorizontalAlignment.Center; Controls.Add(hours);
+            minutes.SetBounds(190,384,145,42); minutes.Maximum=59; minutes.Font=new Font("Segoe UI",14); minutes.TextAlign=HorizontalAlignment.Center; Controls.Add(minutes);
+            var hLabel=new Label { Text=T("hours"), Location=new Point(30,429), AutoSize=true }; Controls.Add(hLabel);
+            var mLabel=new Label { Text=T("minutes"), Location=new Point(190,429), AutoSize=true }; Controls.Add(mLabel);
+
+            start.Text=T("start"); start.SetBounds(370,384,320,42); start.Font=new Font("Segoe UI Semibold",12); start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
+            cancel.Text=T("cancel"); cancel.SetBounds(370,434,320,37); cancel.FlatStyle=FlatStyle.Flat; cancel.Click+=CancelTimer; Controls.Add(cancel);
+
+            var divider=new Label { BorderStyle=BorderStyle.Fixed3D, Location=new Point(30,493), Size=new Size(660,2) }; Controls.Add(divider);
+            status.SetBounds(30,510,660,25); status.Font=new Font("Segoe UI",11); Controls.Add(status);
+            remaining.SetBounds(30,539,660,24); remaining.Font=new Font("Segoe UI Semibold",11); Controls.Add(remaining);
+
+            updateButton.Text="◉   GitHub  ·  Проверить обновления"; updateButton.SetBounds(30,574,350,34); updateButton.FlatStyle=FlatStyle.Flat; updateButton.Click+=async (_,_)=>await CheckForUpdatesAsync(true); Controls.Add(updateButton);
+            settingsButton.Text="⚙   "+T("settings"); settingsButton.SetBounds(520,574,170,34); settingsButton.FlatStyle=FlatStyle.Flat; settingsButton.Click+=(_,_)=>OpenSettings(); Controls.Add(settingsButton);
+            SelectAction("shutdown");
+        }
+
+        void SelectAction(string key)
+        {
+            selectedAction=key;
+            string[] keys={"shutdown","restart","sleep","bios"};
+            for(int i=0;i<4;i++)
+            {
+                bool active=keys[i]==key;
+                actionButtons[i].BackColor=active?Color.FromArgb(29,70,119):(darkTheme?Color.FromArgb(31,42,66):Color.White);
+                actionButtons[i].ForeColor=active?Color.FromArgb(100,190,255):(darkTheme?Color.White:Color.FromArgb(30,43,65));
+                actionButtons[i].FlatAppearance.BorderColor=active?accent:(darkTheme?Color.FromArgb(65,82,117):Color.FromArgb(190,202,220));
+            }
+        }
+
+        void OpenSettings()
+        {
+            using var dialog=new Form { Text=T("settings"), ClientSize=new Size(390,190), FormBorderStyle=FormBorderStyle.FixedDialog, StartPosition=FormStartPosition.CenterParent, MaximizeBox=false, MinimizeBox=false, Font=Font };
+            var label=new Label { Text=T("language"), Location=new Point(22,25), AutoSize=true };
+            var combo=new ComboBox { Location=new Point(22,58), Size=new Size(345,32), DropDownStyle=ComboBoxStyle.DropDownList };
+            combo.Items.AddRange(LanguageNames.Cast<object>().ToArray()); combo.SelectedIndex=Array.IndexOf(Langs,lang);
+            var note=new Label { Text=lang=="RU"?"Здесь будут появляться новые настройки в будущих версиях.":"More settings will be added here in future versions.", Location=new Point(22,105), Size=new Size(345,38), ForeColor=Color.Gray };
+            var ok=new Button { Text="OK", DialogResult=DialogResult.OK, Location=new Point(277,150), Size=new Size(90,28) };
+            dialog.Controls.AddRange(new Control[]{label,combo,note,ok}); dialog.AcceptButton=ok;
+            if(dialog.ShowDialog(this)==DialogResult.OK && combo.SelectedIndex>=0)
+            {
+                lang=Langs[combo.SelectedIndex]; SaveLanguage(); RefreshText();
+            }
+        }
+
         void RefreshText()
         {
-            Text=T("title"); action.Items.Clear(); action.Items.AddRange(new object[]{T("shutdown"),T("restart"),T("sleep"),T("bios")}); if(action.SelectedIndex<0) action.SelectedIndex=0;
-            start.Text=T("start"); cancel.Text=T("cancel"); status.Text=T("ready");
-            languageLabel.Text=T("language"); actionLabel.Text=T("action"); durationLabel.Text=T("duration"); hoursLabel.Text=T("hours"); minutesLabel.Text=T("minutes");
+            Text=T("title");
+            string[] captions={T("shutdown"),T("restart"),T("sleep"),T("bios")};
+            string[] glyphs={"⏻","↻","☾","▣"};
+            for(int i=0;i<4;i++) actionButtons[i].Text=glyphs[i]+"   "+captions[i];
+            start.Text=T("start"); cancel.Text=T("cancel"); settingsButton.Text="⚙   "+T("settings");
+            if(status.Text.Length==0 || status.Text==T("ready")) status.Text=T("ready");
+            SelectAction(selectedAction);
         }
+
         void StartTimer(object? sender, EventArgs e)
         {
             long seconds=(long)hours.Value*3600+(long)minutes.Value*60;
             if(seconds<=0){MessageBox.Show(T("invalid"),T("title"),MessageBoxButtons.OK,MessageBoxIcon.Warning);return;}
             if(ReadState()!=null){MessageBox.Show(T("active"),T("title"));return;}
             MessageBox.Show(T("warning"),T("title"),MessageBoxButtons.OK,MessageBoxIcon.Information);
-            string[] actions={"shutdown","restart","sleep","bios"}; long end=DateTimeOffset.UtcNow.ToUnixTimeSeconds()+seconds;
-            string exe=Application.ExecutablePath;
-            var p=Process.Start(new ProcessStartInfo(exe,$"--worker {end} {actions[Math.Max(0,action.SelectedIndex)]} {lang}"){UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden});
-            if(p!=null){File.WriteAllText(StatePath,JsonSerializer.Serialize(new TimerState{Pid=p.Id,End=end,Action=actions[Math.Max(0,action.SelectedIndex)]})); status.Text=T("started"); UpdateState();}
+            long end=DateTimeOffset.UtcNow.ToUnixTimeSeconds()+seconds;
+            var p=Process.Start(new ProcessStartInfo(Application.ExecutablePath,$"--worker {end} {selectedAction} {lang}"){UseShellExecute=false,CreateNoWindow=true,WindowStyle=ProcessWindowStyle.Hidden});
+            if(p!=null){File.WriteAllText(StatePath,JsonSerializer.Serialize(new TimerState{Pid=p.Id,End=end,Action=selectedAction}));status.Text=T("started");UpdateState();}
         }
+
         void CancelTimer(object? sender, EventArgs e)
         {
-            var s=ReadState(); if(s==null){status.Text=T("ready");return;}
-            try{Process.GetProcessById(s.Pid).Kill(true);}catch{}
+            var state=ReadState(); if(state==null){status.Text=T("ready");return;}
+            try{Process.GetProcessById(state.Pid).Kill(true);}catch{}
             try{File.Delete(StatePath);}catch{}
             status.Text=T("cancelled"); remaining.Text="";
         }
+
         void UpdateState()
         {
-            var s=ReadState(); if(s==null){remaining.Text="";cancel.Enabled=false;return;}
-            cancel.Enabled=true; long left=Math.Max(0,s.End-DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            var state=ReadState();
+            if(state==null){cancel.Enabled=false;remaining.Text="";return;}
+            cancel.Enabled=true; long left=Math.Max(0,state.End-DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             remaining.Text=$"{T("active")}: {TimeSpan.FromSeconds(left):hh\\:mm\\:ss}";
         }
 
-        bool LoadTheme()
-        {
-            try { return !File.Exists(ThemePath) || File.ReadAllText(ThemePath).Trim().Equals("dark",StringComparison.OrdinalIgnoreCase); }
-            catch { return true; }
-        }
-        void SaveTheme()
-        {
-            try { File.WriteAllText(ThemePath,darkTheme ? "dark" : "light"); } catch {}
-        }
+        bool LoadTheme(){try{return !File.Exists(ThemePath)||File.ReadAllText(ThemePath).Trim().Equals("dark",StringComparison.OrdinalIgnoreCase);}catch{return true;}}
+        void SaveTheme(){try{File.WriteAllText(ThemePath,darkTheme?"dark":"light");}catch{}}
         void ApplyTheme()
         {
-            Color bg=darkTheme ? Color.FromArgb(30,33,39) : Color.FromArgb(246,247,249);
-            Color fg=darkTheme ? Color.FromArgb(235,238,242) : Color.FromArgb(35,38,43);
-            Color field=darkTheme ? Color.FromArgb(43,47,55) : Color.White;
+            Color bg=darkTheme?Color.FromArgb(13,20,38):Color.FromArgb(242,246,252);
+            Color fg=darkTheme?Color.FromArgb(235,241,252):Color.FromArgb(25,39,62);
             BackColor=bg; ForeColor=fg;
-            foreach(Control control in Controls)
+            foreach(Control c in Controls)
             {
-                if(control==start) { start.BackColor=Color.FromArgb(35,105,190); start.ForeColor=Color.White; continue; }
-                if(control==cancel || control==themeButton) { control.BackColor=darkTheme ? Color.FromArgb(43,47,55) : Color.FromArgb(230,233,237); control.ForeColor=fg; continue; }
-                if(control is ComboBox || control is NumericUpDown) { control.BackColor=field; control.ForeColor=fg; continue; }
-                control.BackColor=bg; control.ForeColor=fg;
+                if(c is Panel) continue;
+                if(c==start){c.BackColor=Color.FromArgb(20,112,210);c.ForeColor=Color.White;}
+                else if(c==themeButton){c.BackColor=Color.FromArgb(31,48,78);c.ForeColor=Color.White;}
+                else if(c==cancel||c==updateButton||c==settingsButton){c.BackColor=darkTheme?Color.FromArgb(29,39,61):Color.FromArgb(226,234,246);c.ForeColor=fg;}
+                else if(c is Button){c.BackColor=darkTheme?Color.FromArgb(31,42,66):Color.White;c.ForeColor=fg;}
+                else {c.BackColor=bg;c.ForeColor=fg;}
             }
-            themeButton.Text=darkTheme ? "☀" : "☾";
-            themeButton.AccessibleName=darkTheme ? "Switch to light theme" : "Switch to dark theme";
-            themeButton.FlatAppearance.BorderSize=0;
+            themeButton.Text=darkTheme?"☀":"☾";
+            SelectAction(selectedAction);
         }
-        async System.Threading.Tasks.Task CheckForUpdatesAsync()
+
+        async System.Threading.Tasks.Task CheckForUpdatesAsync(bool manual)
         {
             try
             {
-                using var client=new HttpClient();
-                client.DefaultRequestHeaders.UserAgent.ParseAdd("PC-Power-Timer-Pro");
-                client.Timeout=TimeSpan.FromSeconds(8);
+                using var client=new HttpClient(); client.DefaultRequestHeaders.UserAgent.ParseAdd("PC-Power-Timer-Pro"); client.Timeout=TimeSpan.FromSeconds(8);
                 using var response=await client.GetAsync("https://api.github.com/repos/Ditbow/PC-Power-Timer/releases/latest");
-                if(!response.IsSuccessStatusCode) return;
-                using var stream=await response.Content.ReadAsStreamAsync();
-                using var json=await JsonDocument.ParseAsync(stream);
-                string? tag=json.RootElement.TryGetProperty("tag_name",out var tagElement) ? tagElement.GetString() : null;
-                string? url=json.RootElement.TryGetProperty("html_url",out var urlElement) ? urlElement.GetString() : null;
-                string latest=(tag ?? "").TrimStart('v','V');
-                if(Version.TryParse(latest,out var remote) && Version.TryParse(CurrentVersion,out var current) && remote>current && Uri.TryCreate(url,UriKind.Absolute,out var page))
+                if(!response.IsSuccessStatusCode){if(manual)MessageBox.Show(lang=="RU"?"Пока нет опубликованных релизов.":"No published releases are available yet.",T("title"));return;}
+                using var stream=await response.Content.ReadAsStreamAsync(); using var json=await JsonDocument.ParseAsync(stream);
+                string? tag=json.RootElement.TryGetProperty("tag_name",out var te)?te.GetString():null;
+                string? url=json.RootElement.TryGetProperty("html_url",out var ue)?ue.GetString():null;
+                string latest=(tag??"").TrimStart('v','V');
+                if(Version.TryParse(latest,out var remote)&&Version.TryParse(CurrentVersion,out var current)&&Uri.TryCreate(url,UriKind.Absolute,out var page))
                 {
-                    if(MessageBox.Show($"{T("update_available")} {tag}\n{T("update_question")}",T("title"),MessageBoxButtons.YesNo,MessageBoxIcon.Information)==DialogResult.Yes)
-                        Process.Start(new ProcessStartInfo(page.ToString()){UseShellExecute=true});
+                    if(remote>current)
+                    {
+                        if(MessageBox.Show($"{T("update_available")} {tag}\n{T("update_question")}",T("title"),MessageBoxButtons.YesNo,MessageBoxIcon.Information)==DialogResult.Yes)
+                            Process.Start(new ProcessStartInfo(page.ToString()){UseShellExecute=true});
+                    }
+                    else if(manual) MessageBox.Show(lang=="RU"?"У вас установлена последняя версия.":"You have the latest version.",T("title"),MessageBoxButtons.OK,MessageBoxIcon.Information);
                 }
             }
-            catch { /* Update checks must never prevent the timer from opening. */ }
+            catch{if(manual)MessageBox.Show(lang=="RU"?"Не удалось связаться с GitHub. Проверьте подключение к интернету.":"Could not contact GitHub. Check your internet connection.",T("title"));}
         }
     }
+
 }
