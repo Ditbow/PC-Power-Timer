@@ -16,7 +16,7 @@ internal static class Program
     static readonly string StatePath = Path.Combine(Root, "timer.json");
     static readonly string LanguagePath = Path.Combine(Root, "language.txt");
     static readonly string ThemePath = Path.Combine(Root, "theme.txt");
-    const string CurrentVersion = "1.2.1";
+    const string CurrentVersion = "1.2.2";
     static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA", "DE", "FR", "PT", "IT" };
     static readonly string[] LanguageNames = { "Русский", "English", "Español", "简体中文", "日本語", "Deutsch", "Français", "Português", "Italiano" };
     static string lang = "EN";
@@ -182,12 +182,12 @@ internal static class Program
             status.SetBounds(30,482,700,25); status.Font=new Font("Segoe UI",11); Controls.Add(status);
             remaining.SetBounds(30,510,700,22); remaining.Font=new Font("Segoe UI Semibold",10); Controls.Add(remaining);
 
-            footer=new Panel { Location=new Point(0,620), Size=new Size(760,80) };
+            footer=new Panel { Location=new Point(0,ClientSize.Height-80), Size=new Size(760,80), Anchor=AnchorStyles.Left|AnchorStyles.Right|AnchorStyles.Bottom };
             Controls.Add(footer);
             updateButton.Text="●   GitHub  ·  "+(lang=="RU"?"Проверить обновления":"Check for updates");
-            updateButton.SetBounds(24,15,350,42); updateButton.FlatStyle=FlatStyle.Flat;
+            updateButton.SetBounds(24,15,350,42); updateButton.Anchor=AnchorStyles.Left|AnchorStyles.Top; updateButton.FlatStyle=FlatStyle.Flat;
             updateButton.Click+=async (_,_)=>await CheckForUpdatesAsync(true); footer.Controls.Add(updateButton);
-            settingsButton.Text="⚙   "+T("settings"); settingsButton.SetBounds(545,15,190,42);
+            settingsButton.Text="⚙   "+T("settings"); settingsButton.SetBounds(545,15,190,42); settingsButton.Anchor=AnchorStyles.Right|AnchorStyles.Top;
             settingsButton.FlatStyle=FlatStyle.Flat; settingsButton.Click+=(_,_)=>OpenSettings(); footer.Controls.Add(settingsButton);
             SelectAction("shutdown");
         }
