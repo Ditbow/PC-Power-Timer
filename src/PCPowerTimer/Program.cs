@@ -126,7 +126,7 @@ internal static class Program
         public MainForm()
         {
             Text=T("title"); Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
-            darkTheme=LoadTheme(); ClientSize=new Size(720,560); MinimumSize=new Size(720,560); MaximumSize=new Size(720,560);
+            darkTheme=LoadTheme(); ClientSize=new Size(760,620); MinimumSize=new Size(760,620); MaximumSize=new Size(760,620);
             FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
             AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10);
             BuildInterface(); ApplyTheme(); RefreshText(); UpdateState();
@@ -136,55 +136,55 @@ internal static class Program
 
         void BuildInterface()
         {
-            header=new Panel { Location=new Point(0,0), Size=new Size(720,88) };
+            header=new Panel { Location=new Point(0,0), Size=new Size(760,104) };
             Controls.Add(header);
             string iconPath=Path.Combine(AppContext.BaseDirectory,"app.png");
             if(File.Exists(iconPath))
             {
                 try { logo.Image=Image.FromFile(iconPath); } catch {}
             }
-            logo.SizeMode=PictureBoxSizeMode.Zoom; logo.Location=new Point(24,13); logo.Size=new Size(62,62);
+            logo.SizeMode=PictureBoxSizeMode.Zoom; logo.Location=new Point(24,16); logo.Size=new Size(72,72);
             header.Controls.Add(logo);
-            heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",22), AutoSize=true, Location=new Point(102,12) };
+            heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",21), AutoSize=false, Size=new Size(470,42), Location=new Point(112,12) };
             header.Controls.Add(heading);
-            versionLabel=new Label { Text="v"+CurrentVersion, Font=new Font("Segoe UI",10), AutoSize=true, Location=new Point(105,52) };
+            versionLabel=new Label { Text="v"+CurrentVersion, Font=new Font("Segoe UI",10), AutoSize=false, Size=new Size(180,24), Location=new Point(115,58) };
             header.Controls.Add(versionLabel);
-            themeButton.Text="☀"; themeButton.SetBounds(630,22,58,44); themeButton.Font=new Font("Segoe UI Symbol",20);
+            themeButton.Text="☀"; themeButton.SetBounds(675,25,58,48); themeButton.Font=new Font("Segoe UI Symbol",22); themeButton.TextAlign=ContentAlignment.MiddleCenter; themeButton.Padding=Padding.Empty;
             themeButton.FlatStyle=FlatStyle.Flat; themeButton.FlatAppearance.BorderSize=0;
             themeButton.Click+=(_,_)=>{darkTheme=!darkTheme;SaveTheme();ApplyTheme();}; header.Controls.Add(themeButton);
 
-            actionTitle=new Label { Text=T("action"), Font=new Font("Segoe UI Semibold",15), Location=new Point(30,105), AutoSize=true };
+            actionTitle=new Label { Text=T("action"), Font=new Font("Segoe UI Semibold",15), Location=new Point(30,120), AutoSize=true };
             Controls.Add(actionTitle);
             string[] captions={T("shutdown"),T("restart"),T("sleep"),T("bios")};
             string[] glyphs={"⏻","↻","☾","▣"};
             for(int i=0;i<4;i++)
             {
-                int x=30+(i%2)*335, y=143+(i/2)*88;
-                var b=new Button { Text=glyphs[i]+"   "+captions[i], Font=new Font("Segoe UI Semibold",13), TextAlign=ContentAlignment.MiddleLeft, Padding=new Padding(20,0,8,0), Location=new Point(x,y), Size=new Size(320,76), FlatStyle=FlatStyle.Flat, Tag=new[]{"shutdown","restart","sleep","bios"}[i] };
+                int x=30+(i%2)*355, y=158+(i/2)*94;
+                var b=new Button { Text=glyphs[i]+"   "+captions[i], Font=new Font("Segoe UI Semibold",13), TextAlign=ContentAlignment.MiddleLeft, Padding=new Padding(20,0,8,0), Location=new Point(x,y), Size=new Size(340,80), FlatStyle=FlatStyle.Flat, Tag=new[]{"shutdown","restart","sleep","bios"}[i] };
                 b.FlatAppearance.BorderSize=1; b.Click+=(_,_)=>SelectAction((string)b.Tag!);
                 actionButtons[i]=b; Controls.Add(b);
             }
 
-            durationTitle=new Label { Text=T("duration"), Font=new Font("Segoe UI Semibold",13), Location=new Point(30,330), AutoSize=true };
+            durationTitle=new Label { Text=T("duration"), Font=new Font("Segoe UI Semibold",13), Location=new Point(30,365), AutoSize=true };
             Controls.Add(durationTitle);
-            hours.SetBounds(30,362,105,38); hours.Maximum=999; hours.Font=new Font("Segoe UI",13); hours.TextAlign=HorizontalAlignment.Center; Controls.Add(hours);
-            minutes.SetBounds(150,362,105,38); minutes.Maximum=59; minutes.Font=new Font("Segoe UI",13); minutes.TextAlign=HorizontalAlignment.Center; Controls.Add(minutes);
-            var hLabel=new Label { Text=T("hours"), Location=new Point(30,401), AutoSize=true, Font=new Font("Segoe UI",8) }; Controls.Add(hLabel);
-            var mLabel=new Label { Text=T("minutes"), Location=new Point(150,401), AutoSize=true, Font=new Font("Segoe UI",8) }; Controls.Add(mLabel);
+            hours.SetBounds(30,397,105,40); hours.Maximum=999; hours.Font=new Font("Segoe UI",13); hours.TextAlign=HorizontalAlignment.Center; Controls.Add(hours);
+            minutes.SetBounds(150,397,105,40); minutes.Maximum=59; minutes.Font=new Font("Segoe UI",13); minutes.TextAlign=HorizontalAlignment.Center; Controls.Add(minutes);
+            var hLabel=new Label { Text=T("hours"), Location=new Point(30,438), AutoSize=true, Font=new Font("Segoe UI",8) }; Controls.Add(hLabel);
+            var mLabel=new Label { Text=T("minutes"), Location=new Point(150,438), AutoSize=true, Font=new Font("Segoe UI",8) }; Controls.Add(mLabel);
 
-            start.Text=T("start"); start.SetBounds(285,362,225,40); start.Font=new Font("Segoe UI Semibold",11); start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
-            cancel.Text=T("cancel"); cancel.SetBounds(525,362,165,40); cancel.FlatStyle=FlatStyle.Flat; cancel.Click+=CancelTimer; Controls.Add(cancel);
+            start.Text=T("start"); start.SetBounds(285,397,220,42); start.Font=new Font("Segoe UI Semibold",11); start.FlatStyle=FlatStyle.Flat; start.Click+=StartTimer; Controls.Add(start);
+            cancel.Text=T("cancel"); cancel.SetBounds(520,397,210,42); cancel.FlatStyle=FlatStyle.Flat; cancel.Click+=CancelTimer; Controls.Add(cancel);
 
-            var divider=new Label { BorderStyle=BorderStyle.Fixed3D, Location=new Point(30,426), Size=new Size(660,2) }; Controls.Add(divider);
-            status.SetBounds(30,440,660,25); status.Font=new Font("Segoe UI",11); Controls.Add(status);
-            remaining.SetBounds(30,466,660,22); remaining.Font=new Font("Segoe UI Semibold",10); Controls.Add(remaining);
+            var divider=new Label { BorderStyle=BorderStyle.Fixed3D, Location=new Point(30,468), Size=new Size(700,2) }; Controls.Add(divider);
+            status.SetBounds(30,482,700,25); status.Font=new Font("Segoe UI",11); Controls.Add(status);
+            remaining.SetBounds(30,510,700,22); remaining.Font=new Font("Segoe UI Semibold",10); Controls.Add(remaining);
 
-            footer=new Panel { Location=new Point(0,500), Size=new Size(720,60) };
+            footer=new Panel { Location=new Point(0,548), Size=new Size(760,72) };
             Controls.Add(footer);
             updateButton.Text="●   GitHub  ·  "+(lang=="RU"?"Проверить обновления":"Check for updates");
-            updateButton.SetBounds(30,12,360,36); updateButton.FlatStyle=FlatStyle.Flat;
+            updateButton.SetBounds(24,15,350,42); updateButton.FlatStyle=FlatStyle.Flat;
             updateButton.Click+=async (_,_)=>await CheckForUpdatesAsync(true); footer.Controls.Add(updateButton);
-            settingsButton.Text="⚙   "+T("settings"); settingsButton.SetBounds(520,12,170,36);
+            settingsButton.Text="⚙   "+T("settings"); settingsButton.SetBounds(545,15,190,42);
             settingsButton.FlatStyle=FlatStyle.Flat; settingsButton.Click+=(_,_)=>OpenSettings(); footer.Controls.Add(settingsButton);
             SelectAction("shutdown");
         }
@@ -271,14 +271,14 @@ internal static class Program
             header.BackColor=panel; footer.BackColor=panel;
             heading.ForeColor=Color.White; versionLabel.ForeColor=darkTheme?Color.FromArgb(155,174,207):Color.FromArgb(92,112,145);
             actionTitle.ForeColor=fg; durationTitle.ForeColor=fg; status.ForeColor=fg; remaining.ForeColor=accent;
-            themeButton.BackColor=darkTheme?Color.FromArgb(31,48,78):Color.FromArgb(210,225,245);
+            themeButton.BackColor=darkTheme?Color.FromArgb(31,48,78):Color.FromArgb(210,225,245); themeButton.FlatAppearance.BorderSize=0;
             themeButton.ForeColor=darkTheme?Color.White:Color.FromArgb(20,75,145);
             themeButton.Text=darkTheme?"☀":"☾";
             foreach(Control c in Controls)
             {
                 if(c==header||c==footer) continue;
                 if(c==start){c.BackColor=Color.FromArgb(20,112,210);c.ForeColor=Color.White;}
-                else if(c==cancel||c==updateButton||c==settingsButton){c.BackColor=darkTheme?Color.FromArgb(29,39,61):Color.FromArgb(226,234,246);c.ForeColor=fg;}
+                else if(c==cancel){c.BackColor=darkTheme?Color.FromArgb(91,39,52):Color.FromArgb(255,226,231);c.ForeColor=darkTheme?Color.FromArgb(255,220,225):Color.FromArgb(135,30,48);cancel.FlatAppearance.BorderColor=darkTheme?Color.FromArgb(190,75,95):Color.FromArgb(220,125,140);}\n                else if(c==updateButton||c==settingsButton){c.BackColor=darkTheme?Color.FromArgb(29,39,61):Color.FromArgb(226,234,246);c.ForeColor=fg;}
                 else if(c is Button){c.BackColor=darkTheme?Color.FromArgb(31,42,66):Color.White;c.ForeColor=fg;}
                 else {c.BackColor=bg;c.ForeColor=fg;}
             }
