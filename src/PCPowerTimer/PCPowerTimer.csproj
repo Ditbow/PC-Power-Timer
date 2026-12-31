@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>PCPowerTimer</AssemblyName>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <RootNamespace>PCPowerTimer</RootNamespace>
       <Version>1.1.1</Version>
   </PropertyGroup>
