@@ -32,7 +32,6 @@ jobs:
           $bitmap.Save($pngStream,[Drawing.Imaging.ImageFormat]::Png)
           $png = $pngStream.ToArray()
           [IO.File]::WriteAllBytes("src/PCPowerTimer/app.png",$png)
-          # ICO directory entry: 0 width/height means 256px; PNG payload is embedded.
           $icoStream = New-Object IO.MemoryStream
           $writer = New-Object IO.BinaryWriter($icoStream)
           $writer.Write([UInt16]0); $writer.Write([UInt16]1); $writer.Write([UInt16]1)
@@ -57,7 +56,7 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: PC-Power-Timer-Setup-1.2.1
-          path: dist/PC-Power-Timer-Setup-1.2.1.exe
+          name: PC-Power-Timer-Setup-1.2.2
+          path: dist/PC-Power-Timer-Setup-1.2.2.exe
           if-no-files-found: error
           retention-days: 30
