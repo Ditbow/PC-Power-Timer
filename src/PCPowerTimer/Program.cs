@@ -16,7 +16,7 @@ internal static class Program
     static readonly string StatePath = Path.Combine(Root, "timer.json");
     static readonly string LanguagePath = Path.Combine(Root, "language.txt");
     static readonly string ThemePath = Path.Combine(Root, "theme.txt");
-    const string CurrentVersion = "1.2.0";
+    const string CurrentVersion = "1.2.1";
     static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA", "DE", "FR", "PT", "IT" };
     static readonly string[] LanguageNames = { "Русский", "English", "Español", "简体中文", "日本語", "Deutsch", "Français", "Português", "Italiano" };
     static string lang = "EN";
@@ -125,8 +125,11 @@ internal static class Program
 
         public MainForm()
         {
-            Text=T("title"); Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!;
-            darkTheme=LoadTheme(); ClientSize=new Size(760,620); MinimumSize=new Size(760,620); MaximumSize=new Size(760,620);
+            Text=T("title");
+            string executableIcon=Path.Combine(AppContext.BaseDirectory,"app.ico");
+            if(File.Exists(executableIcon)) { try { Icon=new Icon(executableIcon); } catch { Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!; } }
+            else { Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!; }
+            darkTheme=LoadTheme(); ClientSize=new Size(760,700); MinimumSize=new Size(760,700); MaximumSize=new Size(760,700);
             FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
             AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10);
             BuildInterface(); ApplyTheme(); RefreshText(); UpdateState();
@@ -179,7 +182,7 @@ internal static class Program
             status.SetBounds(30,482,700,25); status.Font=new Font("Segoe UI",11); Controls.Add(status);
             remaining.SetBounds(30,510,700,22); remaining.Font=new Font("Segoe UI Semibold",10); Controls.Add(remaining);
 
-            footer=new Panel { Location=new Point(0,548), Size=new Size(760,72) };
+            footer=new Panel { Location=new Point(0,620), Size=new Size(760,80) };
             Controls.Add(footer);
             updateButton.Text="●   GitHub  ·  "+(lang=="RU"?"Проверить обновления":"Check for updates");
             updateButton.SetBounds(24,15,350,42); updateButton.FlatStyle=FlatStyle.Flat;
