@@ -13,23 +13,36 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - name: Use supplied clock icon
+      - name: Prepare supplied clock icon
         shell: pwsh
         run: |
+          Add-Type -AssemblyName System.Drawing
           $encoded = (Get-Content "src/PCPowerTimer/app-icon.png.b64" -Raw).Trim()
-          $png = [Convert]::FromBase64String($encoded)
-          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.png", $png)
-          # Build a standards-compliant ICO containing the original PNG payload (256px RGBA).
-          $ms = New-Object IO.MemoryStream
-          $bw = New-Object IO.BinaryWriter($ms)
-          $bw.Write([UInt16]0); $bw.Write([UInt16]1); $bw.Write([UInt16]1)
-          $bw.Write([Byte]128); $bw.Write([Byte]128); $bw.Write([Byte]0); $bw.Write([Byte]0)
-          $bw.Write([UInt16]1); $bw.Write([UInt16]32)
-          $bw.Write([UInt32]$png.Length); $bw.Write([UInt32]22)
-          $bw.Write($png); $bw.Flush()
-          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico", $ms.ToArray())
-          $bw.Dispose(); $ms.Dispose()
-          if ((Get-Item "src/PCPowerTimer/app.ico").Length -lt 1000) { throw "Supplied clock icon did not produce a valid ICO." }
+          $bytes = [Convert]::FromBase64String($encoded)
+          $input = New-Object IO.MemoryStream(,$bytes)
+          $source = [Drawing.Image]::FromStream($input)
+          $bitmap = New-Object Drawing.Bitmap(256,256,[Drawing.Imaging.PixelFormat]::Format32bppArgb)
+          $graphics = [Drawing.Graphics]::FromImage($bitmap)
+          $graphics.Clear([Drawing.Color]::Transparent)
+          $graphics.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+          $graphics.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::HighQuality
+          $graphics.PixelOffsetMode = [Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+          $graphics.DrawImage($source,0,0,256,256)
+          $pngStream = New-Object IO.MemoryStream
+          $bitmap.Save($pngStream,[Drawing.Imaging.ImageFormat]::Png)
+          $png = $pngStream.ToArray()
+          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.png",$png)
+          # ICO directory entry: 0 width/height means 256px; PNG payload is embedded.
+          $icoStream = New-Object IO.MemoryStream
+          $writer = New-Object IO.BinaryWriter($icoStream)
+          $writer.Write([UInt16]0); $writer.Write([UInt16]1); $writer.Write([UInt16]1)
+          $writer.Write([Byte]0); $writer.Write([Byte]0); $writer.Write([Byte]0); $writer.Write([Byte]0)
+          $writer.Write([UInt16]1); $writer.Write([UInt16]32)
+          $writer.Write([UInt32]$png.Length); $writer.Write([UInt32]22)
+          $writer.Write($png); $writer.Flush()
+          [IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico",$icoStream.ToArray())
+          $source.Dispose(); $input.Dispose(); $bitmap.Dispose(); $graphics.Dispose(); $pngStream.Dispose(); $writer.Dispose(); $icoStream.Dispose()
+          if ((Get-Item "src/PCPowerTimer/app.ico").Length -lt 1000) { throw "Clock icon ICO generation failed." }
       - name: Publish self-contained Windows app
         run: dotnet publish src/PCPowerTimer/PCPowerTimer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Install Inno Setup
