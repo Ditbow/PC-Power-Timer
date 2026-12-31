@@ -27,7 +27,7 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: PC-Power-Timer-Setup-1.2.0
-          path: dist/PC-Power-Timer-Setup-1.1.0.exe
+          name: PC-Power-Timer-Setup-1.1.1
+          path: dist/PC-Power-Timer-Setup-1.1.1.exe
           if-no-files-found: error
           retention-days: 30
