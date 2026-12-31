@@ -278,7 +278,8 @@ internal static class Program
             {
                 if(c==header||c==footer) continue;
                 if(c==start){c.BackColor=Color.FromArgb(20,112,210);c.ForeColor=Color.White;}
-                else if(c==cancel){c.BackColor=darkTheme?Color.FromArgb(91,39,52):Color.FromArgb(255,226,231);c.ForeColor=darkTheme?Color.FromArgb(255,220,225):Color.FromArgb(135,30,48);cancel.FlatAppearance.BorderColor=darkTheme?Color.FromArgb(190,75,95):Color.FromArgb(220,125,140);}\n                else if(c==updateButton||c==settingsButton){c.BackColor=darkTheme?Color.FromArgb(29,39,61):Color.FromArgb(226,234,246);c.ForeColor=fg;}
+                else if(c==cancel){c.BackColor=darkTheme?Color.FromArgb(91,39,52):Color.FromArgb(255,226,231);c.ForeColor=darkTheme?Color.FromArgb(255,220,225):Color.FromArgb(135,30,48);cancel.FlatAppearance.BorderColor=darkTheme?Color.FromArgb(190,75,95):Color.FromArgb(220,125,140);}
+                else if(c==updateButton||c==settingsButton){c.BackColor=darkTheme?Color.FromArgb(29,39,61):Color.FromArgb(226,234,246);c.ForeColor=fg;}
                 else if(c is Button){c.BackColor=darkTheme?Color.FromArgb(31,42,66):Color.White;c.ForeColor=fg;}
                 else {c.BackColor=bg;c.ForeColor=fg;}
             }
