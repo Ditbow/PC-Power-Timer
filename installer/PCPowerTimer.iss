@@ -15,6 +15,7 @@ OutputBaseFilename=PC-Power-Timer-Setup-1.1.1
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+SetupIconFile=..\src\PCPowerTimer\app.ico
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
 UninstallDisplayIcon={app}\{#AppExeName}
