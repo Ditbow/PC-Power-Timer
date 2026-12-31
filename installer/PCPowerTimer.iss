@@ -1,5 +1,5 @@
 #define AppName "PC Power Timer Pro"
-#define AppVersion "1.1.0"
+#define AppVersion "1.2.0"
 #define AppPublisher "Ditbow"
 #define AppExeName "PCPowerTimer.exe"
 
@@ -11,7 +11,7 @@ AppPublisher={#AppPublisher}
 DefaultDirName={autopf}\PC Power Timer Pro
 DefaultGroupName={#AppName}
 OutputDir=..\dist
-OutputBaseFilename=PC-Power-Timer-Setup-1.1.0
+OutputBaseFilename=PC-Power-Timer-Setup-1.2.0
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
