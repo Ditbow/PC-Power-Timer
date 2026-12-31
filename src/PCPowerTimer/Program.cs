@@ -121,7 +121,7 @@ internal static class Program
 
         public MainForm()
         {
-            Text=T("title"); darkTheme = LoadTheme(); ClientSize=new Size(440,370); MinimumSize=new Size(440,370); MaximumSize=new Size(440,370); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+            Text=T("title"); Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath)!; darkTheme = LoadTheme(); ClientSize=new Size(440,370); MinimumSize=new Size(440,370); MaximumSize=new Size(440,370); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
             AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(30,33,39); ForeColor=Color.FromArgb(235,238,242);
             var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
             themeButton.SetBounds(374,16,42,36); themeButton.Font=new Font("Segoe UI Symbol",14); themeButton.TextAlign=ContentAlignment.MiddleCenter; themeButton.Padding=new Padding(0,0,0,4); themeButton.FlatStyle=FlatStyle.Flat; themeButton.Click+=(_,_)=>{darkTheme=!darkTheme;SaveTheme();ApplyTheme();}; Controls.Add(themeButton);
