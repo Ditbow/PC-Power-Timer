@@ -15,6 +15,8 @@ internal static class Program
     static readonly string Root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PCPowerTimer");
     static readonly string StatePath = Path.Combine(Root, "timer.json");
     static readonly string LanguagePath = Path.Combine(Root, "language.txt");
+    static readonly string ThemePath = Path.Combine(Root, "theme.txt");
+    const string CurrentVersion = "1.1.1";
     static readonly string[] Langs = { "RU", "EN", "ES", "ZH", "JA", "DE", "FR", "PT", "IT" };
     static readonly string[] LanguageNames = { "Русский", "English", "Español", "简体中文", "日本語", "Deutsch", "Français", "Português", "Italiano" };
     static string lang = "EN";
@@ -113,14 +115,16 @@ internal static class Program
         NumericUpDown hours = new(), minutes = new();
         Label status = new(), remaining = new();
         Label languageLabel = new(), actionLabel = new(), durationLabel = new(), hoursLabel = new(), minutesLabel = new();
-        Button start = new(), cancel = new();
+        Button start = new(), cancel = new(), themeButton = new();
+        bool darkTheme = true;
         System.Windows.Forms.Timer clock = new();
 
         public MainForm()
         {
-            Text=T("title"); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); MaximumSize=new Size(440,330); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
+            Text=T("title"); darkTheme = LoadTheme(); ClientSize=new Size(440,330); MinimumSize=new Size(440,330); MaximumSize=new Size(440,330); FormBorderStyle=FormBorderStyle.FixedSingle; MaximizeBox=false; StartPosition=FormStartPosition.CenterScreen;
             AutoScaleMode=AutoScaleMode.Dpi; Font=new Font("Segoe UI",10); BackColor=Color.FromArgb(30,33,39); ForeColor=Color.FromArgb(235,238,242);
-            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18), ForeColor=Color.FromArgb(235,238,242), BackColor=Color.FromArgb(30,33,39) }; Controls.Add(heading);
+            var heading=new Label { Text="PC Power Timer Pro", Font=new Font("Segoe UI Semibold",18), AutoSize=true, Location=new Point(24,18) }; Controls.Add(heading);
+            themeButton.SetBounds(374,16,42,36); themeButton.Font=new Font("Segoe UI Symbol",15); themeButton.FlatStyle=FlatStyle.Flat; themeButton.Click+=(_,_)=>{darkTheme=!darkTheme;SaveTheme();ApplyTheme();}; Controls.Add(themeButton);
             languageLabel=AddLabel(T("language"),24,70); language.SetBounds(160,66,245,30); language.DropDownStyle=ComboBoxStyle.DropDownList; language.BackColor=Color.FromArgb(43,47,55); language.ForeColor=Color.White; language.Items.AddRange(LanguageNames.Cast<object>().ToArray()); language.SelectedIndex=Array.IndexOf(Langs,lang); language.SelectedIndexChanged += (_,_)=>{if(language.SelectedIndex>=0){lang=Langs[language.SelectedIndex]; SaveLanguage(); RefreshText();}}; Controls.Add(language);
             actionLabel=AddLabel(T("action"),24,115); action.SetBounds(160,111,245,30); action.DropDownStyle=ComboBoxStyle.DropDownList; action.BackColor=Color.FromArgb(43,47,55); action.ForeColor=Color.White; Controls.Add(action);
             durationLabel=AddLabel(T("duration"),24,160); hoursLabel=new Label { Location=new Point(160,188), AutoSize=true }; minutesLabel=new Label { Location=new Point(245,188), AutoSize=true }; Controls.Add(hoursLabel); Controls.Add(minutesLabel); hours.SetBounds(160,156,75,30); hours.Maximum=999; hours.BackColor=Color.FromArgb(43,47,55); hours.ForeColor=Color.White; minutes.SetBounds(245,156,75,30); minutes.Maximum=59; minutes.BackColor=Color.FromArgb(43,47,55); minutes.ForeColor=Color.White; Controls.Add(hours); Controls.Add(minutes);
@@ -130,7 +134,7 @@ internal static class Program
             cancel.SetBounds(224,265,185,40); cancel.Click+=CancelTimer; cancel.BackColor=Color.FromArgb(43,47,55); cancel.ForeColor=Color.White; cancel.FlatStyle=FlatStyle.Flat; Controls.Add(cancel);
             clock.Interval=1000; clock.Tick+=(_,_)=>UpdateState(); clock.Start();
             Shown += async (_,_) => await CheckForUpdatesAsync();
-            RefreshText(); UpdateState();
+            RefreshText(); ApplyTheme(); UpdateState();
         }
         Label AddLabel(string s,int x,int y) { var l=new Label { Text=s, Location=new Point(x,y+4), AutoSize=true }; Controls.Add(l); return l; }
         void RefreshText()
@@ -162,6 +166,55 @@ internal static class Program
             var s=ReadState(); if(s==null){remaining.Text="";cancel.Enabled=false;return;}
             cancel.Enabled=true; long left=Math.Max(0,s.End-DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             remaining.Text=$"{T("active")}: {TimeSpan.FromSeconds(left):hh\\:mm\\:ss}";
+        }
+
+        bool LoadTheme()
+        {
+            try { return !File.Exists(ThemePath) || File.ReadAllText(ThemePath).Trim().Equals("dark",StringComparison.OrdinalIgnoreCase); }
+            catch { return true; }
+        }
+        void SaveTheme()
+        {
+            try { File.WriteAllText(ThemePath,darkTheme ? "dark" : "light"); } catch {}
+        }
+        void ApplyTheme()
+        {
+            Color bg=darkTheme ? Color.FromArgb(30,33,39) : Color.FromArgb(246,247,249);
+            Color fg=darkTheme ? Color.FromArgb(235,238,242) : Color.FromArgb(35,38,43);
+            Color field=darkTheme ? Color.FromArgb(43,47,55) : Color.White;
+            BackColor=bg; ForeColor=fg;
+            foreach(Control control in Controls)
+            {
+                if(control==start) { start.BackColor=Color.FromArgb(35,105,190); start.ForeColor=Color.White; continue; }
+                if(control==cancel || control==themeButton) { control.BackColor=darkTheme ? Color.FromArgb(43,47,55) : Color.FromArgb(230,233,237); control.ForeColor=fg; continue; }
+                if(control is ComboBox || control is NumericUpDown) { control.BackColor=field; control.ForeColor=fg; continue; }
+                control.BackColor=bg; control.ForeColor=fg;
+            }
+            themeButton.Text=darkTheme ? "☀" : "☾";
+            themeButton.AccessibleName=darkTheme ? "Switch to light theme" : "Switch to dark theme";
+            themeButton.FlatAppearance.BorderSize=0;
+        }
+        async System.Threading.Tasks.Task CheckForUpdatesAsync()
+        {
+            try
+            {
+                using var client=new HttpClient();
+                client.DefaultRequestHeaders.UserAgent.ParseAdd("PC-Power-Timer-Pro");
+                client.Timeout=TimeSpan.FromSeconds(8);
+                using var response=await client.GetAsync("https://api.github.com/repos/Ditbow/PC-Power-Timer/releases/latest");
+                if(!response.IsSuccessStatusCode) return;
+                using var stream=await response.Content.ReadAsStreamAsync();
+                using var json=await JsonDocument.ParseAsync(stream);
+                string? tag=json.RootElement.TryGetProperty("tag_name",out var tagElement) ? tagElement.GetString() : null;
+                string? url=json.RootElement.TryGetProperty("html_url",out var urlElement) ? urlElement.GetString() : null;
+                string latest=(tag ?? "").TrimStart('v','V');
+                if(Version.TryParse(latest,out var remote) && Version.TryParse(CurrentVersion,out var current) && remote>current && Uri.TryCreate(url,UriKind.Absolute,out var page))
+                {
+                    if(MessageBox.Show($"{T("update_available")} {tag}\\n{T("update_question")}",T("title"),MessageBoxButtons.YesNo,MessageBoxIcon.Information)==DialogResult.Yes)
+                        Process.Start(new ProcessStartInfo(page.ToString()){UseShellExecute=true});
+                }
+            }
+            catch { /* Update checks must never prevent the timer from opening. */ }
         }
     }
 }
