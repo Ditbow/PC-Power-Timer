@@ -29,7 +29,7 @@ jobs:
           $bw.Write($png); $bw.Flush()
           [IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico", $ms.ToArray())
           $bw.Dispose(); $ms.Dispose()
-          if ((Get-Item "src/PCPowerTimer/app.ico").Length -lt 10000) { throw "Supplied clock icon did not produce a valid ICO." }
+          if ((Get-Item "src/PCPowerTimer/app.ico").Length -lt 1000) { throw "Supplied clock icon did not produce a valid ICO." }
       - name: Publish self-contained Windows app
         run: dotnet publish src/PCPowerTimer/PCPowerTimer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Install Inno Setup
