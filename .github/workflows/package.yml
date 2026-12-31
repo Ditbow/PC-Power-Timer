@@ -15,7 +15,8 @@ jobs:
           dotnet-version: 8.0.x
       - name: Prepare application icon
         shell: pwsh
-        run: [System.IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico", [Convert]::FromBase64String((Get-Content "src/PCPowerTimer/app.ico.b64" -Raw).Trim()))
+        run: |
+          [System.IO.File]::WriteAllBytes("src/PCPowerTimer/app.ico", [Convert]::FromBase64String((Get-Content "src/PCPowerTimer/app.ico.b64" -Raw).Trim()))
       - name: Publish self-contained Windows app
         run: dotnet publish src/PCPowerTimer/PCPowerTimer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
       - name: Install Inno Setup
